@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { BASE_PATH } from "@/lib/basePath";
+
+// The clean public URL of the tool (no trailing slash, no ?flight= query), so every variant canonicalizes to it.
+const SITE_URL = `${(process.env.NEXT_PUBLIC_SITE_ORIGIN || "https://apilayer.com").replace(/\/$/, "")}${BASE_PATH || "/devtools/aerostack"}`;
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,6 +19,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "AeroStack — Live Flight Tracker",
   description: "Real-time flight tracking built with AviationStack by APILayer.",
+  alternates: { canonical: SITE_URL },
 };
 
 export default function RootLayout({
