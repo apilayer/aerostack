@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "AeroStack — Live Flight Tracker",
-  description: "Real-time flight tracking built with AviationStack by APILayer.",
+  description: "Track flights in real time on a live map: position, altitude, speed, route and status for flights worldwide. A free flight tracker powered by aviationstack.",
   alternates: { canonical: SITE_URL },
 };
 

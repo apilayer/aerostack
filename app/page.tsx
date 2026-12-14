@@ -114,6 +114,7 @@ export default function Home() {
 
   return (
     <main className="w-screen h-screen bg-[#050510] flex overflow-hidden">
+      <h1 className="sr-only">AeroStack: live flight tracker</h1>
       <div className="absolute inset-0 z-0">
         <Map2D
           flights={flights}
