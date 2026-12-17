@@ -1,5 +1,6 @@
 import type { Flight } from "./types";
 import { BASE_PATH } from "./basePath";
+import { loggedFetch } from "./logger";
 
 export type FlightsResponse = {
   pagination?: { limit: number; offset: number; count: number; total: number };
@@ -25,7 +26,7 @@ export class FlightsApiError extends Error {
 // from the route handler for free.
 async function get(path: string): Promise<FlightsResponse> {
   // `path` is always app-relative, so basePath is applied in one place here.
-  const res = await fetch(`${BASE_PATH}${path}`, {
+  const res = await loggedFetch(`client:GET ${path}`, `${BASE_PATH}${path}`, {
     headers: { Accept: "application/json" },
   });
   let body: FlightsResponse | undefined;

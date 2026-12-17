@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getAirport } from "@/lib/airports";
+import { loggedFetch, withApiLogging } from "@/lib/logger";
 import { rateLimit, clientKey } from "@/lib/rate-limit";
 
 // Per-client request ceilings (defense-in-depth on top of the shared Data
@@ -86,7 +87,7 @@ type Payload = {
 };
 
 async function fetchOnce(upstream: URL, revalidate: number): Promise<Payload | { httpError: number }> {
-  const res = await fetch(upstream.toString(), {
+  const res = await loggedFetch("upstream:aviationstack-flights", upstream.toString(), {
     next: { revalidate, tags: ["aviationstack-flights"] },
     headers: { Accept: "application/json" },
   });
@@ -94,7 +95,7 @@ async function fetchOnce(upstream: URL, revalidate: number): Promise<Payload | {
   return (await res.json()) as Payload;
 }
 
-export async function GET(request: Request) {
+export const GET = withApiLogging("GET /api/flights", async (request: Request) => {
   const { searchParams } = new URL(request.url);
 
   const API_KEY = process.env.AVIATION_STACK_API_KEY;
@@ -211,7 +212,7 @@ export async function GET(request: Request) {
       { status: 502 }
     );
   }
-}
+});
 
 function finalizeResponse(
   result: Payload | { httpError: number },
